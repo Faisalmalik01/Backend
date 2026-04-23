@@ -1,4 +1,4 @@
-# BackEnd2 Project Workspace
+# BackEnd Project Workspace
 A collection of Node.js and Express practice projects focusing on MongoDB, authentication, and file management.
 
 ## Projects Overview
