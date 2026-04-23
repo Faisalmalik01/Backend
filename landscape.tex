@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{pdflscape}
+\begin{document}
+This page is in portrait orientation.
+\begin{landscape}
+    \centering % Centers the table on the landscape page
+    \begin{table}[h]
+        \caption{A Small Landscape Table}
+        \begin{tabular}{|c|c|c|c|}
+            \hline
+            Header 1 & Header 2 & Header 3 & Header 4 \\ \hline
+            Data A   & Data B   & Data C   & Data D   \\ \hline
+            Data E   & Data F   & Data G   & Data H   \\ \hline
+        \end{tabular}
+    \end{table}
+\end{landscape}
+This page returns to portrait orientation.
+\end{document}
