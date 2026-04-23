@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f4f0; min-height: 100vh;
+      display: flex; flex-direction: column; color: #1a1a1a;
+    }
+    .topbar {
+      background: #fff; border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 14px 24px; display: flex; justify-content: space-between;
+      align-items: center; position: sticky; top: 0; z-index: 10;
+    }
+    .topbar h1 { font-size: 16px; font-weight: 600; }
+    .topbar nav { display: flex; gap: 10px; }
+    .topbar nav a {
+      font-size: 13px; color: #555; text-decoration: none;
+      padding: 5px 14px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12);
+      transition: background 0.15s;
+    }
+    .topbar nav a:hover { background: #f0efeb; }
+    .topbar nav a.logout { color: #c0392b; border-color: rgba(192,57,43,0.25); }
+    .topbar nav a.logout:hover { background: #fdf0ee; }
+
+    .layout {
+      display: flex; gap: 16px; padding: 20px 24px;
+      flex: 1; max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+
+    .sidebar { width: 270px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; }
+
+    .card { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 14px; padding: 18px; }
+
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #dbeafe; display: flex; align-items: center;
+      justify-content: center; font-size: 16px; font-weight: 600;
+      color: #1d4ed8; flex-shrink: 0; overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .profile-row {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 16px; padding-bottom: 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .profile-name { font-size: 14px; font-weight: 600; }
+    .profile-handle { font-size: 12px; color: #888; margin-top: 2px; }
+    .post-label { font-size: 12px; color: #888; margin-bottom: 8px; }
+
+    textarea {
+      width: 100%; border: 1px solid rgba(0,0,0,0.12); border-radius: 10px;
+      padding: 10px 12px; font-size: 13px; font-family: inherit;
+      resize: none; color: #1a1a1a; background: #fafaf8;
+      line-height: 1.6; outline: none; transition: border-color 0.15s, background 0.15s;
+    }
+    textarea:focus { border-color: #1a1a1a; background: #fff; }
+
+    .upload-area {
+      margin-top: 10px; border: 1px dashed rgba(0,0,0,0.2);
+      border-radius: 10px; padding: 14px 12px;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 5px; cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      background: #fafaf8; position: relative;
+    }
+    .upload-area:hover { border-color: #1a1a1a; background: #f5f4f0; }
+    .upload-area input[type="file"] {
+      position: absolute; inset: 0; opacity: 0;
+      cursor: pointer; width: 100%; height: 100%;
+    }
+    .upload-icon { font-size: 20px; line-height: 1; }
+    .upload-text { font-size: 12px; color: #555; font-weight: 500; }
+    .upload-hint { font-size: 11px; color: #bbb; }
+
+    #image-preview {
+      margin-top: 10px; display: none;
+      position: relative; border-radius: 10px;
+      overflow: hidden; border: 1px solid rgba(0,0,0,0.1);
+    }
+    #image-preview img { width: 100%; display: block; max-height: 180px; object-fit: cover; }
+    #remove-image {
+      position: absolute; top: 6px; right: 6px;
+      background: rgba(0,0,0,0.55); color: #fff; border: none;
+      border-radius: 50%; width: 24px; height: 24px; font-size: 12px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    .btn-post {
+      width: 100%; margin-top: 10px; padding: 9px;
+      font-size: 13px; font-weight: 600; background: #1a1a1a;
+      color: #fff; border: none; border-radius: 10px;
+      cursor: pointer; transition: opacity 0.15s;
+    }
+    .btn-post:hover { opacity: 0.82; }
+
+    .stats-row { display: flex; gap: 8px; }
+    .stat { flex: 1; background: #f5f4f0; border-radius: 10px; padding: 12px; }
+    .stat-num { font-size: 22px; font-weight: 600; }
+    .stat-label { font-size: 11px; color: #888; margin-top: 2px; }
+
+    .feed { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .feed-header { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+
+    .post-card {
+      background: #fff; border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 14px; padding: 18px; transition: border-color 0.15s;
+    }
+    .post-card:hover { border-color: rgba(0,0,0,0.16); }
+
+    .post-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .post-meta .avatar { width: 36px; height: 36px; font-size: 13px; }
+    .post-handle { font-size: 13px; font-weight: 600; }
+    .post-date { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+    .post-body { font-size: 14px; color: #333; line-height: 1.7; word-break: break-word; }
+
+    .post-image {
+      margin-top: 12px; border-radius: 10px; overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .post-image img {
+      width: 100%; display: block; max-height: 360px; object-fit: cover;
+      cursor: pointer; transition: opacity 0.15s;
+    }
+    .post-image img:hover { opacity: 0.92; }
+
+    .post-divider { border: none; border-top: 1px solid rgba(0,0,0,0.07); margin: 14px 0 12px; }
+
+    .post-actions { display: flex; gap: 8px; align-items: center; }
+    .action-btn {
+      font-size: 12px; color: #555; padding: 5px 12px; border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.12); background: none; cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
+      text-decoration: none; transition: background 0.15s;
+    }
+    .action-btn:hover { background: #f5f4f0; }
+    .action-btn.liked { color: #e05a6a; border-color: rgba(224,90,106,0.3); }
+    .action-btn.edit:hover { color: #16a34a; border-color: rgba(22,163,74,0.3); }
+    .like-count { margin-left: auto; font-size: 12px; color: #aaa; display: flex; align-items: center; gap: 5px; }
+    .heart { color: #e05a6a; }
+
+    .empty { font-size: 14px; color: #aaa; padding: 40px 0; text-align: center; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.88); z-index: 1000;
+      align-items: center; justify-content: center;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 90vw; max-height: 90vh;
+      border-radius: 10px; object-fit: contain;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 22px;
+      color: #fff; font-size: 26px; cursor: pointer;
+      background: rgba(255,255,255,0.12); border: none;
+      border-radius: 50%; width: 38px; height: 38px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.22); }
+
+    @media (max-width: 768px) {
+      .layout { flex-direction: column; padding: 16px; }
+      .sidebar { width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <h1>Dashboard</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/logout" class="logout">Logout</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="card">
+        <div class="profile-row">
+          <a href="/profile/upload" style="text-decoration:none;">
+            <% if (user.profilepic) { %>
+              <div class="avatar"><img src="/images/uploads/<%= user.profilepic %>" alt="Profile" /></div>
+            <% } else { %>
+              <div class="avatar"><%= user.name.charAt(0).toUpperCase() %></div>
+            <% } %>
+          </a>
+          <div>
+            <div class="profile-name"><%= user.name %></div>
+            <div class="profile-handle">@<%= user.username %></div>
+          </div>
+        </div>
+
+        <form action="/post" method="POST" enctype="multipart/form-data">
+          <div class="post-label">What's on your mind?</div>
+          <textarea name="content" rows="3" placeholder="Share something..."></textarea>
+
+          <div class="upload-area" id="upload-area">
+            <input type="file" name="postImage" accept="image/*" id="post-image-input" />
+            <span class="upload-icon">📷</span>
+            <span class="upload-text">Attach an image</span>
+            <span class="upload-hint">JPG, PNG, WEBP · max 5MB</span>
+          </div>
+
+          <div id="image-preview">
+            <img id="preview-img" src="" alt="Preview" />
+            <button type="button" id="remove-image">&#x2715;</button>
+          </div>
+
+          <button type="submit" class="btn-post">Create post</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-num"><%= posts ? posts.length : 0 %></div>
+            <div class="stat-label">Posts</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><%= posts ? posts.reduce(function(sum, p){ return sum + p.likes.length; }, 0) : 0 %></div>
+            <div class="stat-label">Likes</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="feed">
+      <div class="feed-header">Your posts</div>
+
+      <% if (posts && posts.length > 0) { %>
+        <% posts.forEach(function(post) { %>
+          <div class="post-card">
+            <div class="post-meta">
+              <% if (user.profilepic) { %>
+                <div class="avatar"><img src="/images/uploads/<%= user.profilepic %>" alt="Profile" /></div>
+              <% } else { %>
+                <div class="avatar"><%= user.username.charAt(0).toUpperCase() %></div>
+              <% } %>
+              <div>
+                <div class="post-handle">@<%= user.username %></div>
+                <div class="post-date"><%= post.createdAt ? post.createdAt.toDateString() : '' %></div>
+              </div>
+            </div>
+
+            <p class="post-body"><%= post.content %></p>
+
+            <% if (post.image) { %>
+              <div class="post-image">
+                <img
+                  src="/images/posts/<%= post.image %>"
+                  alt="Post image"
+                  onclick="openLightbox(this.src)"
+                />
+              </div>
+            <% } %>
+
+            <hr class="post-divider" />
+
+            <div class="post-actions">
+              <% var liked = post.likes.map(function(l){ return l.toString(); }).includes(user._id.toString()); %>
+              <a href="/like/<%= post._id %>" class="action-btn <%= liked ? 'liked' : '' %>">
+                <span class="heart">&#9829;</span>
+                <%= liked ? 'Unlike' : 'Like' %>
+              </a>
+              <a href="/edit/<%= post._id %>" class="action-btn edit">Edit</a>
+              <span class="like-count"><span class="heart">&#9829;</span> <%= post.likes.length %> likes</span>
+            </div>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <p class="empty">You haven't created any posts yet.</p>
+      <% } %>
+    </section>
+
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+    <img id="lightbox-img" src="" alt="Full image" onclick="event.stopPropagation()" />
+  </div>
+
+  <script>
+    // Lightbox
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Image upload preview
+    var input = document.getElementById('post-image-input');
+    var preview = document.getElementById('image-preview');
+    var previewImg = document.getElementById('preview-img');
+    var removeBtn = document.getElementById('remove-image');
+    var uploadArea = document.getElementById('upload-area');
+
+    input.addEventListener('change', function() {
+      var file = input.files[0];
+      if (!file) return;
+      previewImg.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
+      uploadArea.style.display = 'none';
+    });
+
+    removeBtn.addEventListener('click', function() {
+      input.value = '';
+      previewImg.src = '';
+      preview.style.display = 'none';
+      uploadArea.style.display = 'flex';
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,280 @@
+// Node.js:
+// Introduction to Node.js
+-----------------------------
+its not  a prog lang, not a technology , not a framwork/ labrary
+its JS runtime environment. ....
+js cant do backend cuz js k pass wo functionalities nahi hai jinse backend banta hai
+Ryan dhal isne socha js se backend banna chahiye 
+-> Google chrome ka v8 engine ka code open source hai and Ryan djal us code main chhedkhaani kr raha hai
+fir us ne socha ki humein js main code krna hai cuz chrome ka v8 eninge bana hai c++ mein
+- wrapper(js code) over v8 engine
+your js code -> receive-  js code(wrapper layer of js) -> v8 engine - c++ module -> server ----NodeJs
+-Node
+-----------------------------
+// Installing Node.js and npm
+---------------------------------
+npm: different logon ka code jo hum use kr sakte hai - npm packages
+working with node and npm:
+Installing project - npm Init:
+npm init - package.json - lekha jokha of the project
+node basic usage:
+
+
+---------------------------------
+// Working with modules
+file system - const fs = require('fs');  writefile
+
+// File System Operations
+appendfile 
+copyfile  
+remane 
+unlink
+rmdir
+const fs = require('fs');
+
+// Step 1: Write to the file
+fs.writeFile('example.txt', 'Hello, World!', (err) => {
+    if (err) throw err;
+    console.log('File created and data written!');
+
+    // Step 2: Append to the file
+    fs.appendFile('example.txt', '\nAppended text. im good!', (err) => {
+        if (err) throw err;
+        console.log('Data appended to file!');
+
+        // Step 3: Rename the file
+        fs.rename('example.txt', 'renamed_example.txt', (err) => {
+            if (err) throw err;
+            console.log('File renamed successfully!');
+
+            // Step 4: Copy the renamed file
+            fs.copyFile('renamed_example.txt', 'copy_of_renamed_example.txt', (err) => {
+                if (err) throw err;
+                console.log('File copied successfully!');
+
+                // Step 5: Delete the renamed file
+                fs.unlink('renamed_example.txt', (err) => {
+                    if (err) throw err;
+                    console.log('File deleted successfully!');
+
+                    // Step 6: Remove a directory
+                    fs.rm('copy_of_renamed_example.txt', { recursive: true }, (err) => {
+                        if (err) throw err;
+                        console.log('file removed successfully!');
+                    });
+                });
+            });
+        });
+    });
+});
+            
+// Understanding HTTP module
+protocols - a set of rules- internet pr kuch b karne k liye rules banaaye gaye hai unke dwaara jinhone internet nanaya hai
+ab un rules ko follow krna zaroori hai aur ye rules follow ho isliye ye rules app ke operating system ke software mein pre installed aate hai\
+rules -> in our sytem's OS
+* http - protocol - yehi rule hai jis ko follow kre bina app internet pe naa hi kuch bhej sakte ho na hi kuch manga sakte ho
+to use http: 
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+    res.end('Hello from the server!');
+})
+server.listen(3000)
+https -
+
+//NPM Understanding
+first it was Node package manager, then they changed its full name
+node js core mein jo installed aata hai vo kehlaata hein module
+npm se jo download karte hai vo hote hai packages
+e.g text to speech - google npm package
+// installing and uninstalling anything basics and advannce
+install -> npm i package_name
+uninstall -> npm uninstall package_name
+installing particalur versions- npm i package_name@version
+
+// understanding node-modules
+..........
+// dependedcies - packages and packages ki dependencies
+// dev dependedcies - its used only in development 
+// scripts - undertanding default scripts path and custom scripts
+kai bar ap koi script chalate ho and us script mein aap likhte ho ye command
+npm start (npm (start , test)) -> OS->llok/find-> Table -> by npm and node module
+npm run dev
+
+"custom scripts"
+"chacha": "echo \"chaha is good\""
+npm run chacha
+
+cuncurrency package- to run two servers.
+---------------------------------------------
+// Express.js Framework:
+// Introduction to Express.js
+express js is a npm package, its a frame work
+ framework-> it gives a flow and you have to work exacty according to that
+ react is not a framework , its a libaray and it gives only tools, we can build anything we want(theres no flow basically.)
+express, manages eveything from receiving the request and giving the response
+...................
+
+// setting up a basic express application
+// import express from 'express'
+const express = require('express')
+const app = express()
+
+
+
+//listening to server
+app.listen(3000)
+
+ npm i nodemon -g
+ nodemon script.js
+ changes instantly..
+
+// routing.
+//creating routes
+app.get('/', (req, res) => {
+  res.send('Hello World')
+})
+
+app.get('/about', (req, res) => {
+  res.send('About Page')
+})
+
+// middleware.
+jab bhi server request accecpt karta hai wahan se route ke beech pahunchne tak agar aap us request ko beech mai rokte ho and kuchh perform karte ho to ye element middle ware kehlahai.. in most of the cases.
+example 
+to get a pic from facebook:. ..request...->... middleware.. -> ...Routes...-> response...
+use cases:............
+// import express from 'express'
+const express = require('express')
+const app = express()
+
+app.use( (req, res, next) => {
+  console.log('middleware running...');
+  next() // to move to the next middleware or route
+} ); // middleware - function that runs between request and response, it will run first before any route is created 
+
+//creating routes
+app.get('/', (req, res) => {
+  res.send('Hello World')
+})
+
+
+app.get('/about', (req, res) => {
+  res.send('its About Page')
+})
+
+//listening to server
+app.listen(3000)
+// request and response handling.
+ frontend -> backend -> frontend
+// Error handling
+
+app.use( (req, res) => {
+  res.status(404).send('404 Not Found')
+}); // 404 page - if no route matches, this will run
+
+
+// import express from 'express'
+const express = require('express')
+const app = express()
+
+app.use( (req, res, next) => {
+  console.log('middleware running...');
+  next() // to move to the next middleware or route
+} ); // middleware - function that runs between request and response, it will run first before any route is created 
+
+//creating routes
+app.get('/', (req, res) => {
+  res.send('Hello World')
+})
+
+
+app.get('/about', (req, res) => {
+  res.send('its About Page')
+})
+
+app.get('/contact', (req, res, next) => {
+  return next(new Error('This is a forced error.')) // will go to backend - console
+})
+
+//error handling route
+// app.use( (req, res) => {
+//   res.status(404).send('404 Not Found')
+// }); // 404 page - if no route matches, this will run
+
+app.use( (req, res, next) => {
+  console.log(err.stack);
+  res.status(500).send('Something broke!')
+}); // error handling middleware .. will go to frontend if any error occurs in the server
+
+//listening to server
+app.listen(3000)
+
+
+
+
+
+-------------------------------------------------------
+Form handling and working with Forms.
+handle backend process of forms and making sure the data coming from any front end libarary. framwork, templating engines , we still handle it at the backend..
+ npm i cookie-parser------package
+
+
+intiuition:  website forgots who you are after logged in...its frustrating(repeating proccesses) e.g liking a pic on instagram
+ session and cookie
+ hum log kuch bhi data frontend par browser pr ralh sakte hai and jab bhi request backend par karoge vo frontend pr saved data backend pr chala jaye gaye
+
+after logged we attch something (a string for ex), lets say abcd on both frontend as well as on backend
+request+string
+rembering through string (connect to server)-> thats cookie
+complete thing ------------------- is session 
+if we remove that string on fronted -> loggoed out cus it wont match
+
+-------------------------------------------------------------------
+tumne to bheja tha plain text par server ko mila blob which is not directly readable ab is cheez ko handle karna padega ki hum us blob ko waapas se readable kr sake 
+
+app.use( express.json() ) // built-in middleware to parse JSON bodies
+app.use( express.urlencoded( { extended: true } ) ) // built-in middleware to parse URL-encoded bodies
+
+-------------------------------------------------------
+Note project
+initilizd a project with npm
+express install
+
+setting up parsers for forms
+setting up ejs for  ejs pages
+  - install ejs from npm
+  - setup ejs as a view engine
+
+setting up public static files
+
+dynamic routing: (hum log kai baar kuch routes dekhte hai unmain sirf ek hi hissa change hota hai 
+e.g: /author/harsh
+    /author/harsita
+    /author/harshika
+    /author/harpreeta 
+) now if we see author part reamins same , and after that the text changes 
+another example: 
+/profile/harsh
+/profile/harshika
+/profile/harpreeta
+
+/like/ysdyugs
+/like/hjsdbd
+/like/jhdgsvsso we dont create sepearte routes for each, thts where D.R comes In
+
+/author/harsh
+    /author/harsita
+    /author/harshika
+    /author/harpreeta 
+
+APPROACH: sabse pehle brower pr jao -> write url the one you need - press enter - ab us url route ko create kariye - response bhejiye kuch bhi - ab usi url ko agar dynamic banaana hai to realise karo konsa part dynamic hai
+aur us part ke aage route mein : laga do
+
+1->dynamic routing
+2->how to get data coming from frontEnd at backend route
+
+
+
+
+

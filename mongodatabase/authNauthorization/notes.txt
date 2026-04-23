@@ -1,0 +1,45 @@
+const express = require('express');
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
+const cookieParser = require('cookie-parser');
+const app = express();
+
+app.use(express.json());
+app.use(cookieParser());
+
+const users = []; // fake DB
+
+// Signup
+app.post('/signup', async (req, res) => {
+  const { email, password } = req.body;
+  const hash = await bcrypt.hash(password, 10);
+  users.push({ email, password: hash });
+  res.send('User registered');
+});
+
+// Login
+app.post('/login', async (req, res) => {
+  const { email, password } = req.body;
+  const user = users.find(u => u.email === email);
+  if (!user) return res.status(401).send('Invalid');
+  const match = await bcrypt.compare(password, user.password);
+  if (!match) return res.status(401).send('Invalid');
+
+  const token = jwt.sign({ email }, 'secret', { expiresIn: '1h' });
+  res.cookie('token', token, { httpOnly: true });
+  res.send('Logged in');
+});
+
+// Protected route
+app.get('/dashboard', (req, res) => {
+  const token = req.cookies.token;
+  if (!token) return res.status(401).send('Login first');
+  try {
+    const data = jwt.verify(token, 'secret');
+    res.send(`Welcome ${data.email}`);
+  } catch {
+    res.status(401).send('Invalid token');
+  }
+});
+
+app.listen(3000, () => console.log('Server running'));

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Manager</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Modern font smoothing -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#141414] to-black text-white">
+
+  <!-- NAVBAR -->
+  <nav class="w-full border-b border-white/10 backdrop-blur-xl bg-white/5 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto flex justify-between items-center py-5 px-6">
+      
+      <!-- App Name -->
+      <h1 class="text-2xl font-semibold tracking-wide">User Manager</h1>
+
+      <!-- Links -->
+      <div class="flex gap-6 text-sm">
+        <a href="/" class="hover:text-zinc-300 transition">Create</a>
+        <a href="/read" class="hover:text-zinc-300 transition">All Users</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT (Injected) -->
+  <main class="max-w-4xl mx-auto py-12 px-6">
+    <%- body %>
+  </main>
+
+</body>
+</html>

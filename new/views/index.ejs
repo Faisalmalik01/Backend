@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes App</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body
+    class="bg-[#fafafa] text-[#111] min-h-screen flex items-center justify-center antialiased"
+  >
+    <div class="w-full max-w-3xl p-6">
+      <!-- Header -->
+      <header class="mb-8 flex items-center justify-between">
+        <h1 class="text-3xl font-semibold tracking-tight">Notes App</h1>
+        <div class="h-px w-24 bg-gray-300"></div>
+      </header>
+
+      <!-- Form -->
+      <section class="bg-white border border-gray-200 rounded-xl p-6 mb-8 shadow-sm">
+        <form action="/create" method="post" class="space-y-4">
+          
+          <!-- Title -->
+          <input
+            type="text"
+            placeholder="Enter your note title"
+            name="title"
+            class="w-full p-3 rounded-lg bg-gray-100 text-[#111] placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+          />
+
+          <!-- Details -->
+          <textarea
+            rows="4"
+            placeholder="Write your task details..."
+            name="description"
+            class="w-full p-3 rounded-lg bg-gray-100 text-[#111] placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 resize-none"
+          ></textarea>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="w-full rounded-lg bg-emerald-500 text-white font-medium p-3 hover:bg-emerald-600 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-300"
+          >
+            Add Note
+          </button>
+        </form>
+      </section>
+
+      <!-- Notes -->
+      <section class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-medium">Your Notes</h2>
+          <div class="h-px flex-1 ml-4 bg-gray-200"></div>
+        </div>
+
+        <!-- Responsive Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+         <% if (notes.length > 0) { %>
+  <% notes.forEach((note) => { %>
+
+    <article class="rounded-lg bg-white p-4 border border-gray-200 shadow-sm">
+      
+      <h3 class="font-semibold"><%= note.title %></h3>
+      <p class="text-sm text-gray-600 mt-1 italic"><%= note.description.substring(0, 50) %>...</p>
+
+      <div class="w-full flex justify-between mt-2">
+      <a 
+        class="text-emerald-400 inline-block text-xs bg-gray-200 p-1"
+        href="/read/<%= note.filename %>"
+      >
+        Read more
+      </a>
+      <a class="text-emerald-400 inline-block text-xs bg-gray-200 p-1" 
+      href="/edit/<%= note.filename %>"
+      >edit
+    </a>
+      </div>
+
+      <div class="w-full flex justify-center mt-4">
+        
+
+        <a 
+          href="/delete/<%= note.filename %>"
+          class="px-8 py-1 rounded-md bg-emerald-500 text-white hover:bg-emerald-600 transition-colors"
+        >
+          Delete
+        </a>
+      </div>
+
+    </article>
+
+  <% }) %>
+<% } else { %>
+
+  <h3 class="text-emerald-400 text-sm">No tasks yet...</h3>
+
+<% } %>
+        </div>
+      </section>
+
+    </div>
+  </body>
+</html>

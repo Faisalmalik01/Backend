@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Profile Picture</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="w-full max-w-md bg-white shadow-xl rounded-2xl p-8">
+    <!-- Header -->
+    <h2 class="text-2xl font-bold text-gray-800 mb-2 text-center">Upload Profile Picture</h2>
+    <p class="text-sm text-gray-500 mb-6 text-center">Choose an image to upload and personalize your profile.</p>
+
+    <!-- Upload Form -->
+    <form action="/upload" method="POST" enctype="multipart/form-data" class="space-y-6">
+      
+      <!-- File Input -->
+      <label class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 transition">
+        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+          <svg class="w-12 h-12 mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M7 16V4m0 0L3 8m4-4l4 4M17 16v-4m0 0l4 4m-4-4l-4 4" />
+          </svg>
+          <p class="text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+          <p class="text-xs text-gray-400">PNG, JPG up to 5MB</p>
+        </div>
+        <input type="file" name="image" class="hidden" />
+      </label>
+
+      <!-- Submit Button -->
+      <button 
+        type="submit" 
+        class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm"
+      >
+        Save Profile Picture
+      </button>
+    </form>
+  </div>
+
+</body>
+</html>

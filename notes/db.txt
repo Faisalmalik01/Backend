@@ -1,0 +1,37 @@
+Data Storage:
+    Aisa kuch jaha par hum saare users ki info store kr sakte hai...
+    1.Files - data.txt -> not efficient, cant store music file etc..
+    2.Database - efficient, can store anything
+
+Types of DBS
+    1.SQL - data ko ek roop mein rakhna -> data in tables(not actually tables) - way of cols and rows, scatered but structured
+    2.No-SQL - no tables but objects
+
+    we will learn mongoDB -
+
+what and why
+.....................
+
+terminologies - collections, documents, schemas, keys, models
+...
+
+Database -> collections -> Document 
+
+CODE                    
+---------------
+CODE                    DATABASE
+----------------------------------------
+mongoose.connect ->    database create
+model create     ->    collection
+CREATE           ->    Document
+
+
+________________________________________________________________
+mongodb installation
+mongodb connection
+schema
+model
+crud
+
+--mongoose --- database server to connect with node server--(2 backend serverrs)--orm, odm
+mongoose code - always asyncronous
